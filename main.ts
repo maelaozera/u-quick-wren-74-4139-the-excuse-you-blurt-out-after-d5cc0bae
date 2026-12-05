@@ -1,11 +1,16 @@
 // SPDX-License-Identifier: MIT
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const entry =
-  "Well, the delete query ran in 0.4 seconds. Fastest migration we've ever shipped.";
+const setup = "Well, the delete query ran in 0.4 seconds.";
+const punchline = "Fastest migration we've ever shipped.";
+const entry = `${setup} ${punchline}`;
 
 const outputDir = "/output";
 const outputPath = `${outputDir}/entry.txt`;
 
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(outputPath, entry, "utf8");
+function writeEntry(path: string, text: string): void {
+  mkdirSync(outputDir, { recursive: true });
+  writeFileSync(path, text, "utf8");
+}
+
+writeEntry(outputPath, entry);
